@@ -48,6 +48,14 @@ type ResolveResponse struct {
 	Results []ResolvedTag `json:"results"`
 }
 
+type Category struct {
+	ID        int64  `json:"id"`
+	Name      string `json:"name"`
+	Color     string `json:"color"`
+	IsBuiltin bool   `json:"is_builtin"`
+	Position  int    `json:"position"`
+}
+
 type GalleryRename struct {
 	From string `json:"from"`
 	To   string `json:"to"`
