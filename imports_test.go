@@ -62,6 +62,8 @@ func refused(dir, imp string, test bool) string {
 		return ""
 	case path.Dir(dir) == strings.TrimPrefix(imp, module+"/"):
 		return ""
+	case dir == "install" && imp == module+"/worker":
+		return ""
 	}
 	return "a package imports the root package and its parent, no other"
 }

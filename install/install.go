@@ -2,6 +2,8 @@
 // what it put in place: themes, plugins, models, workers.
 package install
 
+import "github.com/monbooru/monwire/worker"
+
 const CodeNotAllowed = "install_not_allowed"
 
 type State string
@@ -70,4 +72,30 @@ type Model struct {
 type Result struct {
 	OK     bool   `json:"ok"`
 	Reason string `json:"reason,omitempty"`
+}
+
+type Worker struct {
+	Name      string                `json:"name"`
+	State     WorkerState           `json:"state"`
+	Version   string                `json:"version,omitempty"`
+	FreeBytes *int64                `json:"free_bytes,omitempty"`
+	Writable  bool                  `json:"writable"`
+	Catalog   []worker.CatalogEntry `json:"catalog"`
+	Models    []Model               `json:"models"`
+}
+
+type View struct {
+	Allowed  bool     `json:"allowed"`
+	Version  string   `json:"version"`
+	Platform string   `json:"platform"`
+	Themes   []Theme  `json:"themes"`
+	Plugins  []Plugin `json:"plugins"`
+	Signed   bool     `json:"signed"`
+	Workers  []Worker `json:"workers"`
+}
+
+type Off struct {
+	Allowed bool     `json:"allowed"`
+	Plugins []Plugin `json:"plugins"`
+	Signed  bool     `json:"signed"`
 }
