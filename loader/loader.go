@@ -50,6 +50,16 @@ const (
 	TrailSkipped   = "skipped"
 )
 
+type ResolveStatus string
+
+const (
+	ResolveExists   ResolveStatus = "exists"
+	ResolveAlias    ResolveStatus = "alias"
+	ResolveRejected ResolveStatus = "rejected"
+	ResolveNew      ResolveStatus = "new"
+	ResolveRefused  ResolveStatus = "refused"
+)
+
 type PTRState string
 
 const (

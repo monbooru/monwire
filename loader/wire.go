@@ -32,6 +32,22 @@ const (
 	TagSuggestMax   = 50
 )
 
+type ResolveRequest struct {
+	Names []string `json:"names"`
+}
+
+type ResolvedTag struct {
+	Name       string        `json:"name"`
+	Status     ResolveStatus `json:"status"`
+	ResolvesTo string        `json:"resolves_to,omitempty"`
+	Implies    []string      `json:"implies"`
+	Reason     string        `json:"reason,omitempty"`
+}
+
+type ResolveResponse struct {
+	Results []ResolvedTag `json:"results"`
+}
+
 type GalleryRename struct {
 	From string `json:"from"`
 	To   string `json:"to"`
