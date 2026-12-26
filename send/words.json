@@ -1,0 +1,60 @@
+{
+  "error_codes": [
+    "download_failed",
+    "unsupported_url",
+    "auth_required",
+    "blocked",
+    "rate_limited",
+    "network_unreachable",
+    "file_too_large",
+    "monbooru_unreachable",
+    "monbooru_rejected",
+    "hash_mismatch",
+    "already_exists",
+    "wrong_type",
+    "mapping_failed",
+    "canceled",
+    "hash_not_found",
+    "ptr_unavailable",
+    "ptr_account_required",
+    "ptr_banned",
+    "ptr_syncing"
+  ],
+  "refusals": [
+    "monbooru_unconfigured",
+    "monbooru_paused",
+    "api_disabled",
+    "setup_required"
+  ],
+  "folder_refusals": [
+    "folder_not_found"
+  ],
+  "outcomes": [
+    "created",
+    "duplicate",
+    "enriched",
+    "matched",
+    "replaced",
+    "skipped_archive",
+    "skipped_unsupported",
+    "skipped_blacklist",
+    "failed"
+  ],
+  "job_states": [
+    "queued",
+    "running",
+    "succeeded",
+    "partial",
+    "failed",
+    "canceled",
+    "interrupted"
+  ],
+  "item_states": [
+    "pending",
+    "downloaded",
+    "uploaded",
+    "done",
+    "skipped",
+    "failed"
+  ]
+}

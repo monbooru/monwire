@@ -1,0 +1,9 @@
+cover.out
+coverage.html
+coverage.out
+
+.vscode/
+.idea/
+
+/go.work
+/go.work.sum
