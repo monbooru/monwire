@@ -1,5 +1,7 @@
 package loader
 
+import "encoding/json"
+
 type ImageJobRequest struct {
 	ImageID int64  `json:"image_id"`
 	Gallery string `json:"gallery"`
@@ -278,6 +280,41 @@ type EnrichRequest struct {
 	SourceMD5  string  `json:"source_md5,omitempty"`
 	Verify     bool    `json:"verify"`
 	Similarity float64 `json:"similarity,omitempty"`
+}
+
+type MergeSummary struct {
+	TagsAdded    int      `json:"tags_added"`
+	TagsRetired  int      `json:"tags_retired"`
+	RatingFilled bool     `json:"rating_filled"`
+	SourceAdded  bool     `json:"source_added"`
+	RejectedTags []string `json:"rejected_tags,omitempty"`
+}
+
+type EnrichResponse struct {
+	Merge       MergeSummary `json:"merge"`
+	TagWarnings []string     `json:"tag_warnings,omitempty"`
+	Verified    bool         `json:"verified"`
+}
+
+type ReplaceResponse struct {
+	Merge       MergeSummary `json:"merge"`
+	Replaced    bool         `json:"replaced"`
+	TagWarnings []string     `json:"tag_warnings,omitempty"`
+}
+
+type PushCreated struct {
+	Autotag      string          `json:"autotag,omitempty"`
+	Image        json.RawMessage `json:"image"`
+	RejectedTags []string        `json:"rejected_tags,omitempty"`
+	TagWarnings  []string        `json:"tag_warnings,omitempty"`
+}
+
+type PushDuplicate struct {
+	AliasAdded   bool            `json:"alias_added"`
+	Image        json.RawMessage `json:"image"`
+	Merge        MergeSummary    `json:"merge"`
+	RejectedTags []string        `json:"rejected_tags,omitempty"`
+	TagWarnings  []string        `json:"tag_warnings,omitempty"`
 }
 
 // On a push, Tags, Notes, WithheldCategories and WithheldTags travel as JSON.
