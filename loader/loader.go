@@ -63,9 +63,12 @@ const (
 type PTRState string
 
 const (
-	PTRReady  PTRState = "ready"
-	PTRPaused PTRState = "paused"
-	PTRError  PTRState = "error"
+	PTRDisabled PTRState = "disabled"
+	PTROpening  PTRState = "opening"
+	PTRSyncing  PTRState = "syncing"
+	PTRReady    PTRState = "ready"
+	PTRPaused   PTRState = "paused"
+	PTRError    PTRState = "error"
 )
 
 const (

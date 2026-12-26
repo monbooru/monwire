@@ -63,6 +63,45 @@ type GalleryRename struct {
 	To   string `json:"to"`
 }
 
+type PTRProgress struct {
+	UpdateIndex     uint64 `json:"update_index"`
+	UpdateCount     uint64 `json:"update_count"`
+	BlobsDone       uint64 `json:"blobs_done"`
+	BlobsTotal      uint64 `json:"blobs_total"`
+	DownloadedBytes int64  `json:"downloaded_bytes"`
+	DownloadRate    int64  `json:"download_rate"`
+	ProcessRate     int64  `json:"process_rate"`
+	LastAppliedAt   int64  `json:"last_applied_at,omitempty"`
+}
+
+type PTRCounts struct {
+	Hashes   int64 `json:"hashes"`
+	Tags     int64 `json:"tags"`
+	Mappings int64 `json:"mappings"`
+	Siblings int64 `json:"siblings"`
+	Parents  int64 `json:"parents"`
+}
+
+type PTRContrib struct {
+	Account bool `json:"account"`
+	Banned  bool `json:"banned"`
+	Unsent  int  `json:"unsent"`
+	Failed  int  `json:"failed"`
+}
+
+type PTRStatus struct {
+	Enabled        bool        `json:"enabled"`
+	State          PTRState    `json:"state"`
+	Progress       PTRProgress `json:"progress"`
+	Counts         PTRCounts   `json:"counts"`
+	DiskBytes      int64       `json:"disk_bytes"`
+	NextUpdateDue  int64       `json:"next_update_due,omitempty"`
+	CoveredThrough int64       `json:"covered_through,omitempty"`
+	Queryable      bool        `json:"queryable"`
+	Error          string      `json:"error,omitempty"`
+	Contrib        *PTRContrib `json:"contrib,omitempty"`
+}
+
 type PTRLookupImage struct {
 	ImageID int64  `json:"image_id"`
 	SHA256  string `json:"sha256"`
