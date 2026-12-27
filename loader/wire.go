@@ -312,8 +312,17 @@ type TaggerRule struct {
 }
 
 // TaggerRules come in the sets' order: the first rule for a label applies.
+// Off names the rules of yours in monbooru that a group switched off in
+// monloader leaves out.
 type TaggerRules struct {
 	Rules []TaggerRule `json:"rules"`
+	Off   []TaggerOff  `json:"off,omitempty"`
+}
+
+type TaggerOff struct {
+	Tagger string `json:"tagger"`
+	Label  string `json:"label"`
+	Group  string `json:"group"`
 }
 
 type EnrichRequest struct {
