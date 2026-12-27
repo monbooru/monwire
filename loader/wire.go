@@ -283,9 +283,11 @@ type TagRule struct {
 	// The same, from the rules for all sites the site's own leave alone.
 	RenamedFromGlobal []string `json:"renamed_from_global,omitempty"`
 	// Whether the tag, as the site sends it, survives the category drop.
-	Kept    bool   `json:"kept"`
-	Kind    string `json:"kind"`
-	Builtin bool   `json:"builtin,omitempty"`
+	Kept bool `json:"kept"`
+	// Whether a rule still lands a name in the tag when Kept is false.
+	RenamedKept bool   `json:"renamed_kept,omitempty"`
+	Kind        string `json:"kind"`
+	Builtin     bool   `json:"builtin,omitempty"`
 }
 
 type TagRules struct {

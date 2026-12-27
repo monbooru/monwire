@@ -76,6 +76,7 @@ const (
 	MaxPTRTags        = 500
 	PTRSearchLimit    = 20
 	MaxPTRSearchLimit = 50
+	MaxRuleNames      = 50
 )
 
 // A contains search whose name has no category: prefix to bound it is

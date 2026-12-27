@@ -4,7 +4,10 @@ package install
 
 import "github.com/monbooru/monwire/worker"
 
-const CodeNotAllowed = "install_not_allowed"
+const (
+	CodeNotAllowed   = "install_not_allowed"
+	CodeNotInstalled = "not_installed"
+)
 
 type State string
 
