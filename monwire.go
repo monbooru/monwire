@@ -47,6 +47,17 @@ const (
 	CodeInsufficientScope = "insufficient_scope"
 )
 
+// Info is what GET /api/v1/ answers. The two addresses are the ones a client
+// uses, "" when the app that answers knows none.
+type Info struct {
+	API          string `json:"api"`
+	Version      string `json:"version"`
+	Docs         string `json:"docs"`
+	OpenAPI      string `json:"openapi"`
+	MonbooruURL  string `json:"monbooru_url"`
+	MonloaderURL string `json:"monloader_url"`
+}
+
 // Every field is optional: an older peer may send none of them.
 type Health struct {
 	App              string `json:"app,omitempty"`
