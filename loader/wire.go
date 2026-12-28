@@ -173,6 +173,7 @@ type ContribPreviewResponse struct {
 	Provisional bool             `json:"provisional"`
 	ToAdd       []ContribToAdd   `json:"to_add"`
 	PTROnly     []ContribPTROnly `json:"ptr_only"`
+	Pull        []string         `json:"pull"`
 }
 
 type ContribItem struct {
