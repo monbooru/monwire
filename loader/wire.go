@@ -29,6 +29,10 @@ type TagSuggestion struct {
 	Alias      string `json:"alias,omitempty"`
 }
 
+type TagSuggestResponse struct {
+	Results []TagSuggestion `json:"results"`
+}
+
 const (
 	TagSuggestLimit = 10
 	TagSuggestMax   = 50
