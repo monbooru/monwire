@@ -11,7 +11,7 @@ monbooru, monloader, monworker and their plugins import it. monsender, which is 
 - `send` - the monloader API for sending downloads and following them, used by monsender and monbooru: requests, jobs, items, states, outcomes, error codes, and the supported sites, galleries and folders.
 - `loader` - the rest of the `/api/v1` API between monbooru and monloader: lookups, pushes, tag rules, PTR (Public Tag Repository).
 - `worker` - the monworker `/v1` API: model descriptions, tagging, upscaling, and an HTTP client. `worker/workertest` provides a fake worker for tests.
-- `plugin` - the `plugin.toml` manifest: parsing and validation of slots, grants, events, settings and plugin names. `plugin.Host` describes what an app offers to plugins (slots, events, environment variables, headers); `plugin.Monbooru` is the one for monbooru. Also covers the buttons of contract 1 plugins.
+- `plugin` - the `plugin.toml` manifest and what an app offers to its plugins: slots, grants, events, settings, plugin names, environment variables and headers.
 - `registry` - the registry's signed manifest: public key, signature verification and file checksums.
 - `install` - the install states of themes, plugins, models and workers.
 - `booru` - ratings, built-in tag categories, and the file extensions monbooru accepts.
