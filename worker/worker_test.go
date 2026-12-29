@@ -209,6 +209,17 @@ func TestACatalogEntryCarriesTheHashesOfItsRegistryFiles(t *testing.T) {
 	}
 }
 
+func TestTheTaggersFilesKeepTheirForm(t *testing.T) {
+	for want, doc := range map[string]any{
+		`{"version":1,"rules":[{"source":"a","category":""},{"source":"b","category":"general","name":"c"}]}`: DispatchFile{Version: DispatchVersion, Rules: []Mapping{{Source: "a"}, {Source: "b", Category: "general", Name: "c"}}},
+		`{"version":1,"profile":{"input_size":8}}`:                                                            ProfileFile{Version: ProfileVersion, Profile: json.RawMessage(`{"input_size":8}`)},
+	} {
+		if got, err := json.Marshal(doc); err != nil || string(got) != want {
+			t.Errorf("written %s, %v; want %s", got, err, want)
+		}
+	}
+}
+
 func TestAnUpscalersKindAndScaleAreLeftOutOfATaggers(t *testing.T) {
 	data, err := json.Marshal([]any{Model{Name: "wd", Kind: KindTagger}, CatalogEntry{Name: "wd"}, ModelFile{Version: 1}})
 	if err != nil {

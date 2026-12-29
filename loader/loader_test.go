@@ -1,9 +1,32 @@
 package loader
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 )
+
+func TestATaggerRuleMovesOrDropsItsLabel(t *testing.T) {
+	for text, want := range map[string]bool{
+		`{"tagger": "wd", "label": "a", "category": "meta"}`:                              true,
+		`{"tagger": "wd", "label": "a", "category": "meta", "rename": "b"}`:               true,
+		`{"tagger": "wd", "label": "a", "drop": true}`:                                    true,
+		`{"tagger": "wd", "category": "meta"}`:                                            false,
+		`{"tagger": "wd", "label": "a"}`:                                                  false,
+		`{"tagger": "wd", "label": "a", "rename": "b"}`:                                   false,
+		`{"tagger": "wd", "label": "a", "rename": "b", "drop": true}`:                     false,
+		`{"tagger": "wd", "label": "a", "category": "meta", "drop": true}`:                false,
+		`{"tagger": "wd", "label": "a", "category": "meta", "rename": "b", "drop": true}`: false,
+	} {
+		var r SetRule
+		if err := json.Unmarshal([]byte(text), &r); err != nil {
+			t.Fatal(err)
+		}
+		if got := r.TaggerShaped(); got != want {
+			t.Errorf("%s: %v, want %v", text, got, want)
+		}
+	}
+}
 
 func TestValidateViaRefusesWhatBreaksTheSourceSelector(t *testing.T) {
 	for _, ok := range []string{"", "monloader", "my_app", strings.Repeat("字", maxVia)} {

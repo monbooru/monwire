@@ -188,6 +188,24 @@ type Mapping struct {
 	Name     string `json:"name,omitempty"`
 }
 
+const (
+	DispatchVersion = 1
+	ProfileVersion  = 1
+)
+
+// DispatchFile is a dispatch_default.json: a tagger's stock mappings, or
+// monbooru's own over them.
+type DispatchFile struct {
+	Version int       `json:"version"`
+	Rules   []Mapping `json:"rules"`
+}
+
+// ProfileFile is a profile_default.json or a tagger.json.
+type ProfileFile struct {
+	Version int             `json:"version"`
+	Profile json.RawMessage `json:"profile"`
+}
+
 // An empty Kind is a tagger's.
 type CatalogEntry struct {
 	Name              string             `json:"name"`

@@ -326,6 +326,27 @@ type TaggerOff struct {
 	Group  string `json:"group"`
 }
 
+// SetRule is one rule of a rule set's file, for every site or the one in
+// Site; one with Tagger is about an auto-tagger's label.
+type SetRule struct {
+	Tagger   string `json:"tagger,omitempty"`
+	Label    string `json:"label,omitempty"`
+	Tag      string `json:"tag,omitempty"`
+	Category string `json:"category,omitempty"`
+	Rename   string `json:"rename,omitempty"`
+	Drop     bool   `json:"drop,omitempty"`
+	Skip     string `json:"skip,omitempty"`
+	Site     string `json:"site,omitempty"`
+}
+
+// TaggerShaped tells whether a tagger rule names a label and one thing to do
+// with it: a category, a category and a new name, or a drop.
+func (r SetRule) TaggerShaped() bool {
+	move := r.Category != "" && !r.Drop
+	drop := r.Drop && r.Category == "" && r.Rename == ""
+	return r.Label != "" && move != drop
+}
+
 type EnrichRequest struct {
 	PostFields
 	SourceMD5  string  `json:"source_md5,omitempty"`
