@@ -4,6 +4,7 @@ package tagname
 
 import (
 	_ "embed"
+	"regexp"
 	"strings"
 	"unicode"
 )
@@ -79,3 +80,27 @@ func FoldForm(form, keep string, isCategory func(string) bool) string {
 func NormalizeForm(form string, isCategory func(string) bool) string {
 	return FoldForm(form, "", isCategory)
 }
+
+// The charset monbooru stored names in before it was widened; a name stored
+// then was never rewritten.
+var (
+	legacyDisallowed = regexp.MustCompile(`[^a-z0-9_()!@#$.~+:?<>=^-]+`)
+	underscoreRuns   = regexp.MustCompile(`_+`)
+)
+
+const legacyDecoration = "_()!@#$.~+:-"
+
+// LegacyFold returns the spelling a name or a form was stored under then, ""
+// when it was refused.
+func LegacyFold(name string) string {
+	name = legacyDisallowed.ReplaceAllString(name, "_")
+	name = underscoreRuns.ReplaceAllString(name, "_")
+	if strings.Trim(name, legacyDecoration) == "" {
+		return ""
+	}
+	return strings.Trim(name, "_")
+}
+
+// InLegacyCharset is false for a name the old charset could not hold as it
+// is, which LegacyFold alone does not tell: it folds "a__b" too.
+func InLegacyCharset(name string) bool { return !legacyDisallowed.MatchString(name) }

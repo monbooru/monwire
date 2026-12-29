@@ -24,5 +24,17 @@
     {"in": ":3", "out": ":3"},
     {"in": "copyright:", "out": ""},
     {"in": "copyright: ", "out": ""}
+  ],
+  "legacy": [
+    {"in": "blue_eyes", "out": "blue_eyes"},
+    {"in": "girls'_frontline", "out": "girls_frontline"},
+    {"in": "copyright:girls'_frontline_2:_exilium", "out": "copyright:girls_frontline_2:_exilium"},
+    {"in": "copyright:jill_&_her_friends", "out": "copyright:jill_her_friends"},
+    {"in": "fate/grand_order", "out": "fate_grand_order"},
+    {"in": "pokémon", "out": "pok_mon"},
+    {"in": "a__b", "out": "a_b"},
+    {"in": ">_<", "out": ">_<"},
+    {"in": "!", "out": ""},
+    {"in": "ラブライブ!", "out": ""}
   ]
 }

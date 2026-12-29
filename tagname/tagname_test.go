@@ -11,8 +11,8 @@ import (
 func isBuiltinCategory(c string) bool { return slices.Contains(booru.BuiltinCategories, c) }
 
 func TestTagNameRulesMeetTheVectors(t *testing.T) {
-	var v struct{ Names, Forms []struct{ In, Out string } }
-	if err := json.Unmarshal(Vectors, &v); err != nil || len(v.Names) == 0 || len(v.Forms) == 0 {
+	var v struct{ Names, Forms, Legacy []struct{ In, Out string } }
+	if err := json.Unmarshal(Vectors, &v); err != nil || len(v.Names) == 0 || len(v.Forms) == 0 || len(v.Legacy) == 0 {
 		t.Fatalf("vectors = %+v, %v", v, err)
 	}
 	for _, c := range v.Names {
@@ -23,6 +23,19 @@ func TestTagNameRulesMeetTheVectors(t *testing.T) {
 	for _, c := range append(v.Names, v.Forms...) {
 		if got := NormalizeForm(c.In, isBuiltinCategory); got != c.Out {
 			t.Errorf("NormalizeForm(%q) = %q, want %q", c.In, got, c.Out)
+		}
+	}
+	for _, c := range v.Legacy {
+		if got := LegacyFold(c.In); got != c.Out {
+			t.Errorf("LegacyFold(%q) = %q, want %q", c.In, got, c.Out)
+		}
+	}
+}
+
+func TestInLegacyCharset(t *testing.T) {
+	for name, want := range map[string]bool{"a__b": true, ">_<": true, "copyright:x": true, "girls'_frontline": false, "pokémon": false, "欧陽鋒": false} {
+		if got := InLegacyCharset(name); got != want {
+			t.Errorf("InLegacyCharset(%q) = %v, want %v", name, got, want)
 		}
 	}
 }
