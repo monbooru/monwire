@@ -26,6 +26,10 @@ import (
 // trip over; a new slot, block or event type is not one.
 const Contract = 2
 
+// CodeBadCursor refuses the after of an image search: no image id, a sort
+// it does not page, or an image that is gone.
+const CodeBadCursor = "bad_cursor"
+
 const (
 	GrantRead   = monwire.ScopeRead
 	GrantWrite  = monwire.ScopeWrite
