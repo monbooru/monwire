@@ -56,5 +56,34 @@
     "done",
     "skipped",
     "failed"
+  ],
+  "app": "monsender",
+  "scopes": [
+    "read",
+    "write"
+  ],
+  "pair_paths": [
+    "/api/v1/pair/request",
+    "/api/v1/pair/status",
+    "/api/v1/pair/remove"
+  ],
+  "pair_states": [
+    "pending",
+    "approved",
+    "denied"
+  ],
+  "ingest_files": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".avif",
+    ".jxl",
+    ".gif",
+    ".mp4",
+    ".m4v",
+    ".webm",
+    ".cbz",
+    ".zip"
   ]
 }

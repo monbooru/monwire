@@ -15,6 +15,8 @@ import (
 	"testing"
 
 	"github.com/monbooru/monwire"
+	"github.com/monbooru/monwire/booru"
+	"github.com/monbooru/monwire/pair"
 )
 
 var update = flag.Bool("update", false, "write words.json")
@@ -26,6 +28,12 @@ type words struct {
 	Outcomes       []string `json:"outcomes"`
 	JobStates      []string `json:"job_states"`
 	ItemStates     []string `json:"item_states"`
+
+	App         string   `json:"app"`
+	Scopes      []string `json:"scopes"`
+	PairPaths   []string `json:"pair_paths"`
+	PairStates  []string `json:"pair_states"`
+	IngestFiles []string `json:"ingest_files"`
 }
 
 func wordsOf[T ~string](ws ...T) []string {
@@ -52,6 +60,12 @@ func theWords() words {
 		),
 		JobStates:  wordsOf(JobQueued, JobRunning, JobSucceeded, JobPartial, JobFailed, JobCanceled, JobInterrupted),
 		ItemStates: wordsOf(ItemPending, ItemDownloaded, ItemUploaded, ItemDone, ItemSkipped, ItemFailed),
+
+		App:         monwire.AppMonsender,
+		Scopes:      []string{monwire.ScopeRead, monwire.ScopeWrite},
+		PairPaths:   []string{pair.PathRequest, pair.PathStatus, pair.PathRemove},
+		PairStates:  wordsOf(pair.Pending, pair.Approved, pair.Denied),
+		IngestFiles: booru.IngestExtensions,
 	}
 }
 

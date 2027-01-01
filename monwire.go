@@ -9,6 +9,7 @@ const (
 	AppMonbooru  = "monbooru"
 	AppMonloader = "monloader"
 	AppMonworker = "monworker"
+	AppMonsender = "monsender"
 )
 
 // Each app's default address for its peer assumes the other's default port.
