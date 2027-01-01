@@ -26,6 +26,15 @@ var (
 	ErrStale     = errors.New("the registry's manifest is more than 7 days old")
 )
 
+// The folders and files of the registry a monbooru or a worker is passed.
+const (
+	DirTaggers   = "taggers"
+	DirPlugins   = "plugins"
+	FileModel    = "model.json"
+	FileProfile  = "profile_default.json"
+	FileDispatch = "dispatch_default.json"
+)
+
 // ThemeApps are the apps a theme in the registry may target with
 // :root[data-app=...].
 var ThemeApps = []string{monwire.AppMonloader, monwire.AppMonbooru}
