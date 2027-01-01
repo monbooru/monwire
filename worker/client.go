@@ -198,6 +198,9 @@ func (c *Client) getJSON(ctx context.Context, path, etag string, out any) (int, 
 	return c.do(req, out)
 }
 
+// plain follows no redirect: Go would carry headerToken to any host.
+var plain = &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+
 // send returns an answer that is 2xx or 304, its body open.
 func (c *Client) send(req *http.Request) (*http.Response, error) {
 	switch {
@@ -209,7 +212,7 @@ func (c *Client) send(req *http.Request) (*http.Response, error) {
 	}
 	hc := c.HTTP
 	if hc == nil {
-		hc = http.DefaultClient
+		hc = plain
 	}
 	resp, err := hc.Do(req)
 	if err != nil {

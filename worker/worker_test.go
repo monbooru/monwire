@@ -265,3 +265,18 @@ func TestAPluginsFileNamesTheModelsItDeclares(t *testing.T) {
 		t.Error("a file that is not JSON was read")
 	}
 }
+
+func TestTheTokenStaysOnTheWorkerCalled(t *testing.T) {
+	followed := false
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/elsewhere" {
+			followed = true
+			return
+		}
+		http.Redirect(w, r, "/elsewhere", http.StatusTemporaryRedirect)
+	}))
+	defer srv.Close()
+	if _, err := (&Client{BaseURL: srv.URL, Token: "t", Gateway: "g"}).Info(t.Context()); err == nil || followed {
+		t.Errorf("a redirect was followed: %v, %v", followed, err)
+	}
+}
