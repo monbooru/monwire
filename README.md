@@ -2,7 +2,7 @@
 
 API contracts shared by [monbooru](https://github.com/monbooru/monbooru) and its related apps, as a Go module: request and response types, constants, error codes and validation.
 
-monbooru, monloader, monworker and their plugins import it. monsender, which is not written in Go, uses `send/words.json`, generated from the `send` package and the pairing words.
+monbooru, monloader, monworker and their plugins import it. monsender, which is not written in Go, uses `send/words.json`, generated from the `send` package.
 
 ## Packages
 
