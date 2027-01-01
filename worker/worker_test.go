@@ -54,7 +54,7 @@ func TestReadTagRefusesFramesThatDoNotMatchTheSpec(t *testing.T) {
 		{"long", TagRequest{Models: []string{"a"}, Frames: spec}, [][]byte{make([]byte, 12), make([]byte, 13)}},
 		{"unknown format", TagRequest{Models: []string{"a"}, Frames: FrameSpec{Format: "jpeg", Size: 2, Count: 1}}, [][]byte{make([]byte, 12)}},
 		{"too many", TagRequest{Models: []string{"a"}, Frames: FrameSpec{Format: FormatRGB8, Size: 1, Count: maxFrames + 1}}, [][]byte{make([]byte, 3*(maxFrames+1))}},
-		{"too large", TagRequest{Models: []string{"a"}, Frames: FrameSpec{Format: FormatRGB8, Size: maxSize + 1, Count: 1}}, nil},
+		{"too large", TagRequest{Models: []string{"a"}, Frames: FrameSpec{Format: FormatRGB8, Size: MaxSide + 1, Count: 1}}, nil},
 		{"no model", TagRequest{Frames: spec}, [][]byte{make([]byte, 24)}},
 	} {
 		if _, _, err := ReadTag(tagBody(t, tc.req, tc.frames)); err == nil {

@@ -79,13 +79,46 @@ const (
 	headerToken = "X-Monworker-Token"
 )
 
+// A provider is what runs the models; ProviderDirectML is the older name of
+// ProviderWebGPU.
+const (
+	ProviderCPU      = "cpu"
+	ProviderWebGPU   = "webgpu"
+	ProviderOpenVINO = "openvino"
+	ProviderCUDA     = "cuda"
+	ProviderTensorRT = "tensorrt"
+	ProviderCoreML   = "coreml"
+	ProviderCoreMLV2 = "coremlv2"
+	ProviderDirectML = "directml"
+)
+
+// Providers are the ones a worker starts on.
+var Providers = []string{ProviderCPU, ProviderWebGPU, ProviderOpenVINO, ProviderCUDA, ProviderTensorRT, ProviderCoreML, ProviderCoreMLV2}
+
+// The variables monbooru starts a worker of its own with.
+const (
+	EnvListen         = "MONWORKER_LISTEN"
+	EnvToken          = "MONWORKER_TOKEN"
+	EnvName           = "MONWORKER_NAME"
+	EnvModels         = "MONWORKER_MODELS"
+	EnvCache          = "MONWORKER_CACHE"
+	EnvConfig         = "MONWORKER_CONFIG"
+	EnvProvider       = "MONWORKER_PROVIDER"
+	EnvParallel       = "MONWORKER_PARALLEL"
+	EnvThreads        = "MONWORKER_THREADS"
+	EnvIdleMinutes    = "MONWORKER_IDLE_MINUTES"
+	EnvLog            = "MONWORKER_LOG"
+	EnvExitOnStdinEOF = "MONWORKER_EXIT_ON_STDIN_EOF"
+	EnvWebGPUDevice   = "MONWORKER_WEBGPU_DEVICE_ID"
+)
+
 // Aggregation counts nothing under it.
 const ScoreFloor = 0.001
 
-const (
-	maxFrames = 64
-	maxSize   = 2048
-)
+const maxFrames = 64
+
+// MaxSide is the largest side of a frame a call carries, in px.
+const MaxSide = 2048
 
 // MaxUpscaleSide bounds both sides of an upscaled frame, so its size to
 // 64 MP, which a 2048 px square reaches at 4x.
@@ -370,7 +403,7 @@ const (
 
 // 0 when the spec is not one a call may carry.
 func (f FrameSpec) frameBytes() int {
-	if f.Format != FormatRGB8 && f.Format != FormatPNG || f.Size < 1 || f.Size > maxSize || f.Count < 1 || f.Count > maxFrames {
+	if f.Format != FormatRGB8 && f.Format != FormatPNG || f.Size < 1 || f.Size > MaxSide || f.Count < 1 || f.Count > maxFrames {
 		return 0
 	}
 	return f.Count * f.Size * f.Size * 3
@@ -513,7 +546,7 @@ func ReadTag(r *http.Request) (TagRequest, [][]byte, error) {
 	}
 	n := req.Frames.frameBytes()
 	if n == 0 {
-		return req, nil, fmt.Errorf("frames: want %s or %s, 1 to %d frames of 1 to %d px", FormatRGB8, FormatPNG, maxFrames, maxSize)
+		return req, nil, fmt.Errorf("frames: want %s or %s, 1 to %d frames of 1 to %d px", FormatRGB8, FormatPNG, maxFrames, MaxSide)
 	}
 	part, err := mr.NextPart()
 	if err != nil || part.FormName() != partFrames {
