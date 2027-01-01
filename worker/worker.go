@@ -151,7 +151,7 @@ const (
 type Info struct {
 	Name    string `json:"name"`
 	Version string `json:"version"`
-	// Provider is the one in use; Providers the ones that load here.
+	// Provider is the one in use, and Providers holds it alone.
 	Provider  string   `json:"provider"`
 	Providers []string `json:"providers"`
 	// ProvidersOff are the providers that cannot load here, with why; an
