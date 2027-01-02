@@ -115,6 +115,7 @@ type PTRLookupRequest struct {
 	Images    []PTRLookupImage `json:"images"`
 	Gallery   string           `json:"gallery"`
 	Scheduled bool             `json:"scheduled"`
+	Dropped   bool             `json:"dropped,omitempty"`
 }
 
 type PTRLookupResponse struct {
@@ -122,6 +123,7 @@ type PTRLookupResponse struct {
 	Results            map[string][]string `json:"results"`
 	WithheldTags       map[string][]string `json:"withheld_tags,omitempty"`
 	WithheldCategories []string            `json:"withheld_categories,omitempty"`
+	Dropped            map[string][]string `json:"dropped,omitempty"`
 }
 
 type PTRTagsRequest struct {
@@ -178,6 +180,7 @@ type ContribPreviewResponse struct {
 	ToAdd       []ContribToAdd   `json:"to_add"`
 	PTROnly     []ContribPTROnly `json:"ptr_only"`
 	Pull        []string         `json:"pull"`
+	PullDropped []string         `json:"pull_dropped,omitempty"`
 }
 
 type ContribItem struct {
